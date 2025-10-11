@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   app:
     image: ghcr.io/rob-luke/emails-html-to-pdf:latest
@@ -10,3 +8,10 @@ services:
       - HOSTS=127.0.0.1 tracking.paypal.com
       - WKHTMLTOPDF_OPTIONS={"load-media-error-handling":"ignore"}
       - PRINT_FAILED_MSG=1
+      - IMAP_URL=${IMAP_URL}
+      - SMTP_URL=${SMTP_URL}
+      - IMAP_USERNAME=${IMAP_USERNAME}
+      - IMAP_PASSWORD=${IMAP_PASSWORD}
+      - MAIL_SENDER=${MAIL_SENDER}
+      - MAIL_DESTINATION=${MAIL_DESTINATION}
+
